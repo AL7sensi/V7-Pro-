@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alemão Sensi V7 - Full Capa 100%</title>
+    <style>
+        :root { --main-color: #e74c3c; --bg-card: #121212; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: #050505; color: white; display: flex; justify-content: center; padding: 15px; }
+        .container { background: var(--bg-card); padding: 25px; border-radius: 20px; width: 100%; max-width: 500px; border: 2px solid var(--main-color); box-shadow: 0 0 30px rgba(0,0,0,0.6); }
+        h1 { text-align: center; color: var(--main-color); text-transform: uppercase; margin-bottom: 2px; letter-spacing: 2px; }
+        .subtitle { text-align: center; font-size: 10px; color: #777; margin-bottom: 20px; text-transform: uppercase; }
+
+        /* Switch Ativar/Desativar */
+        .master-switch { display: flex; justify-content: space-between; align-items: center; background: #1a1a1a; padding: 12px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #333; }
+        .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--main-color); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .section-title { font-size: 11px; color: var(--main-color); margin: 15px 0 8px 0; text-transform: uppercase; font-weight: bold; border-left: 3px solid var(--main-color); padding-left: 8px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-size: 12px; color: #999; }
+        select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #222; background: #1a1a1a; color: white; font-size: 14px; box-sizing: border-box; outline: none; transition: 0.3s; }
+        select:focus, input:focus { border-color: var(--main-color); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        button { width: 100%; padding: 16px; border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase; margin-top: 10px; transition: 0.3s; }
+        .btn-gen { background: var(--main-color); font-size: 15px; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3); }
+        .btn-fix { background: #2980b9; font-size: 13px; }
+        button:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        .result-area { margin-top: 25px; background: #000; padding: 20px; border-radius: 15px; display: none; border: 1px solid #222; position: relative; }
+        .result-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
+        .result-item b { color: var(--main-color); font-size: 17px; font-family: monospace; }
+        .status-badge { display: block; text-align: center; font-size: 11px; margin-top: 15px; color: #2ecc71; font-weight: bold; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ALEMÃO SENSI</h1>
+    <p class="subtitle">Gerador de Sensibilidade Profissional</p>
+
+    <div class="master-switch">
+        <span>SISTEMA DE INJEÇÃO SENSI</span>
+        <label class="switch"><input type="checkbox" id="sysOn" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="grid-2">
+        <div class="form-group">
+            <label>Cor do Painel:</label>
+            <select onchange="document.documentElement.style.setProperty('--main-color', this.value)">
+                <option value="#e74c3c">Vermelho</option>
+                <option value="#3498db">Azul</option>
+                <option value="#ffffff">Branco (Leve)</option>
+                <option value="#e67e22">Laranja</option>
+                <option value="#f1c40f">Amarelo (Leve)</option>
+                <option value="#2ecc71">Verde</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Intensidade:</label>
+            <select id="level">
+                <option value="high">Alta</option>
+                <option value="mid">Média</option>
+                <option value="low">Baixa</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Marca/Modelo do Smartphone:</label>
+        <input type="text" id="phone" placeholder="Ex: iPhone, Xiaomi, Samsung...">
+    </div>
+
+    <div class="grid-2">
+        <div class="form-group">
+            <label>Estilo de Jogo:</label>
+            <select id="style">
+                <option value="normal">Normal</option>
+                <option value="instaplay">Instaplay</option>
+                <option value="insane">Insane Drive</option>
+                <option value="freestyle">Freestyle</option>
+                <option value="apostado">Apostado</option>
+                <option value="classico">Clássico</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>DPI:</label>
+            <select id="dpiOpt">
+                <option value="none">Sem DPI</option>
+                <option value="low">-600</option>
+                <option value="high">+600</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Arma Específica:</label>
+        <select id="weapon">
+            <option value="geral">Todas as Armas</option>
+            <option value="ump">UMP</option>
+            <option value="deagle">Águia do Deserto</option>
+            <option value="m1014">M1014</option>
+            <option value="ac80">AC80</option>
+            <option value="carapina">Carapina</option>
+            <option value="mp40">MP40</option>
+        </select>
+    </div>
+
+    <button class="btn-gen" onclick="generate()">GERAR SENSIBILIDADE PERFEITA</button>
+
+    <div class="section-title">Corrigir Sensi Manual</div>
+    <div class="grid-3">
+        <input type="number" id="mG" placeholder="Geral">
+        <input type="number" id="mR" placeholder="RedDot">
+        <input type="number" id="m2" placeholder="2x">
+        <input type="number" id="m4" placeholder="4x">
+        <input type="number" id="mA" placeholder="AWM">
+        <input type="number" id="mO" placeholder="Olha.">
+    </div>
+    <button class="btn-fix" onclick="fix()">CALIBRAR E CORRIGIR</button>
+
+    <div class="result-area" id="res">
+        <div id="resInfo" style="text-align:center; font-size:11px; margin-bottom:10px; color:#888;"></div>
+        <div class="result-item"><span>GERAL:</span> <b id="vG"></b></div>
+        <div class="result-item"><span>RED DOT:</span> <b id="vR"></b></div>
+        <div class="result-item"><span>MIRA 2X:</span> <b id="v2"></b></div>
+        <div class="result-item"><span>MIRA 4X:</span> <b id="v4"></b></div>
+        <div class="result-item"><span>MIRA AWM:</span> <b id="vA"></b></div>
+        <div class="result-item"><span>OLHADINHA:</span> <b id="vO"></b></div>
+        <div class="result-item"><span>BOTÃO DE ATIRAR:</span> <b id="vB"></b></div>
+        <div class="result-item"><span>DPI RECOMENDADA:</span> <b id="vD"></b></div>
+        <div class="result-item"><span>VELOC. PONTEIRO:</span> <b id="vP"></b></div>
+        <span class="status-badge">🔥 100% CAPA - MIRA GRUDADA NA CABEÇA</span>
+    </div>
+</div>
+
+<script>
+    function generate() {
+        if(!document.getElementById('sysOn').checked) return alert("Ative o sistema!");
+        
+        const lv = document.getElementById('level').value;
+        const dpi = document.getElementById('dpiOpt').value;
+        const st = document.getElementById('style').value;
+        const wp = document.getElementById('weapon').value;
+
+        // Base por nível
+        let b = lv === 'high' ? 188 : (lv === 'mid' ? 142 : 92);
+        if(st === 'instaplay') b = Math.min(b + 10, 200);
+
+        const data = {
+            g: Math.min(b + Math.floor(Math.random()*12), 200),
+            r: Math.min(b + 15, 200),
+            m2: Math.min(b + 8, 200),
+            m4: Math.min(b + 10, 200),
+            aw: Math.floor(Math.random()*40)+20,
+            ol: 100,
+            btn: (wp === 'deagle' || wp === 'carapina') ? 45 : Math.floor(Math.random()*12)+42,
+            dpi: dpi === 'none' ? 'Padrão' : (dpi === 'low' ? '520 DPI' : '840 DPI'),
+            pont: 'MÁXIMA'
+        };
+        render(data, "GERADA");
+    }
+
+    function fix() {
+        let g = parseInt(document.getElementById('mG').value);
+        if(isNaN(g)) return alert("Preencha os campos manuais!");
+
+        const data = {
+            g: Math.min(g + 5, 200),
+            r: parseInt(document.getElementById('mR').value) || 100,
+            m2: parseInt(document.getElementById('m2').value) || 100,
+            m4: parseInt(document.getElementById('m4').value) || 100,
+            aw: parseInt(document.getElementById('mA').value) || 50,
+            ol: parseInt(document.getElementById('mO').value) || 100,
+            btn: 48,
+            dpi: 'OTIMIZADA (-600)',
+            pont: 'MÁXIMA (ESTABILIZADA)'
+        };
+        render(data, "CALIBRADA");
+    }
+
+    function render(d, type) {
+        document.getElementById('vG').innerText = d.g;
+        document.getElementById('vR').innerText = d.r;
+        document.getElementById('v2').innerText = d.m2;
+        document.getElementById('v4').innerText = d.m4;
+        document.getElementById('vA').innerText = d.aw;
+        document.getElementById('vO').innerText = d.ol;
+        document.getElementById('vB').innerText = d.btn + "%";
+        document.getElementById('vD').innerText = d.dpi;
+        document.getElementById('vP').innerText = d.pont;
+        
+        let ph = document.getElementById('phone').value || "UNIVERSAL";
+        document.getElementById('resInfo').innerText = "CONFIGURAÇÃO " + type + " PARA " + ph.toUpperCase();
+        document.getElementById('res').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
+
